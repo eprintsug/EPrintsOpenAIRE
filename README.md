@@ -58,6 +58,17 @@ $c->{plugins}->{"Export::OPENAIRE_via_PMH"}->{params}->{disable} = 0;
 
 One common place to add this is in a `plugins.pl` file here: `/archives/[REPOID]/cfg/cfg.d/`
 
+### Customising dateType
+
+OpenAIRE's validation requires a least one date of dateType="Issued". You made need to add additional mappings from local date types to "Issued". For example:
+
+```perl
+$c->{openaire}->{"type_map_date_local"}->{"published_online"} = "Issued";
+
+```
+
+Add this to a suitable file in the archive configuration.
+
 ### Excluding documents from the metadata
 If documents meeting specific criteria should be excluded from the metadata harvested from your repository, a config function
 can be defined to exclude them.
